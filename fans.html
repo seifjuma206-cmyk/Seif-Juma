@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="sw">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BIG FANS HOTEL - Usajili</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: linear-gradient(to right, #0066cc, #00cc99);
+      margin: 0;
+      padding: 0;
+      color: #333;
+    }
+    .container {
+      max-width: 600px;
+      margin: 40px auto;
+      background: #fff;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+    }
+    h1, h2 {
+      text-align: center;
+      color: #0066cc;
+    }
+    label {
+      display: block;
+      margin-top: 10px;
+      font-weight: bold;
+    }
+    input, select {
+      width: 100%;
+      padding: 10px;
+      margin-top: 5px;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+    }
+    button {
+      margin-top: 20px;
+      width: 100%;
+      padding: 12px;
+      background: #00cc99;
+      color: #fff;
+      border: none;
+      border-radius: 5px;
+      font-size: 16px;
+      cursor: pointer;
+    }
+    button:hover {
+      background: #009973;
+    }
+    .log, .health {
+      margin-top: 10px;
+      padding: 10px;
+      background: #e6f7ff;
+      border: 1px solid #b3e0ff;
+      border-radius: 5px;
+    }
+    .hidden {
+      display: none;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>BIG FANS HOTEL</h1>
+
+    <!-- Guest Form -->
+    <h2>Usajili wa Wageni</h2>
+    <form id="hotelForm">
+      <label>Jina Kamili:</label>
+      <input type="text" name="fullname" required>
+
+      <label>Barua Pepe (si lazima):</label>
+      <input type="email" name="email">
+
+      <label>Nambari ya Simu:</label>
+      <input type="tel" name="phone" required>
+
+      <label>Huduma Unayohitaji:</label>
+      <select name="service" required>
+        <option value="">--Chagua Huduma--</option>
+        <option value="chumba">Kukodi Chumba</option>
+        <option value="ukumbi">Kukodi Ukumbi</option>
+        <option value="chakula">Huduma ya Chakula</option>
+      </select>
+
+      <label>Muda Unaohitaji Huduma:</label>
+      <input type="datetime-local" name="time" required>
+
+      <button type="submit">Submit</button>
+    </form>
+
+    <!-- Admin Login -->
+    <h2>Admin Login</h2>
+    <form id="loginForm">
+      <label>Jina la Admin:</label>
+      <input type="text" id="adminName" required>
+      <label>Neno la Siri:</label>
+      <input type="password" id="adminPass" required>
+      <button type="submit">Login</button>
+    </form>
+
+    <!-- Admin Panel -->
+    <div id="adminPanel" class="hidden">
+      <h2>Admin Panel - Seif Juma</h2>
+      <p>Simu: 0629691200 / 0710258783</p>
+      <p>Email: seifjuma206@gmail.com</p>
+
+      <h3>System Health</h3>
+      <div class="health">Seva iko sawa ✅ | Database iko stable</div>
+
+      <h3>System Logs</h3>
+      <div class="log" id="logs">Hakuna tukio bado...</div>
+    </div>
+  </div>
+
+  <script>
+    const hotelForm = document.getElementById('hotelForm');
+    const logs = document.getElementById('logs');
+    const loginForm = document.getElementById('loginForm');
+    const adminPanel = document.getElementById('adminPanel');
+
+    // Login credentials (demo)
+    const ADMIN_NAME = "SeifJuma";
+    const ADMIN_PASS = "12345"; // unaweza kubadilisha
+
+    hotelForm.addEventListener('submit', function(e) {
+      e.preventDefault();
+      const data = new FormData(hotelForm);
+      let logEntry = `Mteja: ${data.get('fullname')} | Simu: ${data.get('phone')} | Huduma: ${data.get('service')} | Muda: ${data.get('time')}`;
+      logs.innerHTML += "<br>" + logEntry;
+      alert("Taarifa zimehifadhiwa kwa Admin!");
+      hotelForm.reset();
+    });
+
+    loginForm.addEventListener('submit', function(e) {
+      e.preventDefault();
+      const name = document.getElementById('adminName').value;
+      const pass = document.getElementById('adminPass').value;
+
+      if(name === ADMIN_NAME && pass === ADMIN_PASS){
+        alert("Karibu Admin!");
+        adminPanel.classList.remove('hidden');
+      } else {
+        alert("Login haijafanikiwa. Tafadhali jaribu tena.");
+      }
+    });
+  </script>
+</body>
+</html>
